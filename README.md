@@ -49,6 +49,7 @@ pip install tensorflow matplotlib numpy
 
 - Charts: After the model is trained and saved the following charts are visualized
   showing the accuracy and loss progression
+
   <img src="readme_images/training_accuracy.png" alt="drawing" style="width:450px; height: 500px;"/>
   <img src="readme_images/training_loss.png" alt="drawing" style="width:450px; height: 500px;"/>
 
