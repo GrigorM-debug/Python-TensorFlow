@@ -1,0 +1,6 @@
+dog-vs-cat/
+model_test_images/
+tmp/
+_pycache_/
+trained_model/
+/Cat or Dog Python/model_training/__pycache__
