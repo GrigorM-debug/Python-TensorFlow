@@ -83,3 +83,22 @@ During training, the model's accuracy and loss were tracked and saved. The final
 - Tutorials: This project was developed by learning from these valuable resources:
   - [Cat & Dog Classification using CNN](https://www.geeksforgeeks.org/deep-learning/cat-dog-classification-using-convolutional-neural-network-in-python/)
   - [TensorFlow Codelabs: Large-scale CNNs](https://developers.google.com/codelabs/tensorflow-6-largecnns#0)
+
+# Tensorboard
+
+By reading the Tensorflow documentation I had found that the TensorFlow provides a powerful visualization tool called TensorBoard that's essential for the machine learning workflow. It helps you track experiment metrics like loss and accuracy, visualize your model graph, project embeddings into a lower-dimensional space, and much more.
+To use TensorBoard, you need to save log files during model training. Typically, these logs are stored in a designated directory, like logs/fit.
+
+```bash
+  tensorboard --logdir logs/fit
+```
+
+Unfortunately this command didn't work for me. After some research I have found another command which is this:
+
+```bash
+  python -m tensorboard.main --logdir logs/fit
+```
+
+By running it I was able to access the TensorBoard on http://localhost:6006/
+
+<img src="readme_images/tensorboard.png" alt="drawing" style="width:450px; height: 500px;"/>

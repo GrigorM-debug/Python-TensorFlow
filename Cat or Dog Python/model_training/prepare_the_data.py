@@ -4,13 +4,20 @@ from shutil import copyfile
 
 def data_preparation():
     try:
-        os.makedirs(r'C:\tmp\cats-v-dogs', exist_ok=True)
-        os.makedirs(r'C:\tmp\cats-v-dogs\training', exist_ok=True)
-        os.makedirs(r'C:\tmp\cats-v-dogs\testing', exist_ok=True)
-        os.makedirs(r'C:\tmp\cats-v-dogs\training\cats', exist_ok=True)
-        os.makedirs(r'C:\tmp\cats-v-dogs\training\dogs', exist_ok=True)
-        os.makedirs(r'C:\tmp\cats-v-dogs\testing\cats', exist_ok=True)
-        os.makedirs(r'C:\tmp\cats-v-dogs\testing\dogs', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs\training', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs\testing', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs\training\cats', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs\training\dogs', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs\testing\cats', exist_ok=True)
+        # os.makedirs(r'C:\tmp\cats-v-dogs\testing\dogs', exist_ok=True)
+        os.mkdir('/tmp/cats-v-dogs')
+        os.mkdir('/tmp/cats-v-dogs/training')
+        os.mkdir('/tmp/cats-v-dogs/testing')
+        os.mkdir('/tmp/cats-v-dogs/training/cats')
+        os.mkdir('/tmp/cats-v-dogs/training/dogs')
+        os.mkdir('/tmp/cats-v-dogs/testing/cats')
+        os.mkdir('/tmp/cats-v-dogs/testing/dogs')
     except OSError:
         pass
 
@@ -41,13 +48,21 @@ def data_preparation():
             destination = TESTING + filename
             copyfile(this_file, destination)
 
-    CAT_SOURCE_DIR = r"C:\Users\grigo\Desktop\Cat or Dog Python\dog-vs-cat\Cat\\"
-    TRAINING_CATS_DIR = r"C:\tmp\cats-v-dogs\training\cats\\"
-    TESTING_CATS_DIR = r"C:\tmp\cats-v-dogs\testing\cats\\"
+    # CAT_SOURCE_DIR = r"C:\Users\grigo\Desktop\Python-TensorFlow\Cat or Dog Python\dog-vs-cat\Cat\\"
+    # TRAINING_CATS_DIR = r"C:\tmp\cats-v-dogs\training\cats\\"
+    # TESTING_CATS_DIR = r"C:\tmp\cats-v-dogs\testing\cats\\"
     
-    DOG_SOURCE_DIR = r"C:\Users\grigo\Desktop\Cat or Dog Python\dog-vs-cat\Dog\\"
-    TRAINING_DOGS_DIR = r"C:\tmp\cats-v-dogs\training\dogs\\"
-    TESTING_DOGS_DIR = r"C:\tmp\cats-v-dogs\testing\dogs\\"
+    # DOG_SOURCE_DIR = r"C:\Users\grigo\Desktop\Python-TensorFlow\Cat or Dog Python\dog-vs-cat\Dog\\"
+    # TRAINING_DOGS_DIR = r"C:\tmp\cats-v-dogs\training\dogs\\"
+    # TESTING_DOGS_DIR = r"C:\tmp\cats-v-dogs\testing\dogs\\"
+
+    CAT_SOURCE_DIR = r"C:\Users\grigo\Desktop\Python-TensorFlow\Cat or Dog Python\dog-vs-cat\Cat\\"
+    TRAINING_CATS_DIR = "/tmp/cats-v-dogs/training/cats/"
+    TESTING_CATS_DIR = "/tmp/cats-v-dogs/testing/cats/"
+
+    DOG_SOURCE_DIR = r"C:\Users\grigo\Desktop\Python-TensorFlow\Cat or Dog Python\dog-vs-cat\Dog\\"
+    TRAINING_DOGS_DIR = "/tmp/cats-v-dogs/training/dogs/"
+    TESTING_DOGS_DIR = "/tmp/cats-v-dogs/testing/dogs/"
     
     split_size = .9
     split_data(CAT_SOURCE_DIR, TRAINING_CATS_DIR, TESTING_CATS_DIR, split_size)

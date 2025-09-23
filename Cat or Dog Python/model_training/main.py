@@ -13,9 +13,12 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.callbacks import EarlyStopping
 
 import matplotlib.image as mpimg 
-
+from datetime import datetime
 import model_training_exploration
 import prepare_the_data
+
+EPOUCHS = 15
+CURENT_DATETIME = datetime.now().strftime("%Y%m%d-%H%M%S")
 
 fig = plt.gcf()
 fig.set_size_inches(16, 16)
@@ -60,22 +63,29 @@ early_stopping_loss_callback = EarlyStopping(
         restore_best_weights=True
     )
 
+# TensorBoard
+log_dir = "logs/fit/" + datetime.now().strftime("%Y%m%d-%H%M%S")
+tensorboard_callback = tf.keras.callbacks.TensorBoard(log_dir=log_dir, histogram_freq=1)
+
 history = model.fit(
         train_generator, 
-        epochs=15, 
+        epochs=EPOUCHS, 
         verbose=1, 
         validation_data=validation_generator,
-        callbacks=[early_stopping_loss_callback]
+        callbacks=[early_stopping_loss_callback, tensorboard_callback]
     )
 
 # Exploring how the model training goes
 model_training_exploration.model_training_exploration(history)
 
 # Saving the model
-model.save('trained_model/my_trained_model_tf.h5')
+model_name = f'trained_model/my_trained_model_date_{CURENT_DATETIME}_epochs_{EPOUCHS}_tf.h5'
+history_file_name = f'trained_model/training_history_{CURENT_DATETIME}_epochs-{EPOUCHS}.json'
 
-# Save model training history as json
-with open('trained_model/training_history.json', 'w') as f:
+model.save(model_name)
+
+# # Save model training history as json
+with open(history_file_name, 'w') as f:
     json.dump(history.history, f)
 
 print("Model and training history successfully saved !")
