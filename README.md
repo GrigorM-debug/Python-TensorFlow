@@ -101,4 +101,4 @@ Unfortunately this command didn't work for me. After some research I have found 
 
 By running it I was able to access the TensorBoard on http://localhost:6006/
 
-<img src="readme_images/tensorboard.png" alt="drawing" style="width:450px; height: 500px;"/>
+<img src="readme_images/tensorboard.png" alt="drawing" style="width:1000px; height: 500px;"/>
